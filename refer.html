@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refer a Store, Earn 10% | Optimistic Agency</title>
+<meta name="description" content="Refer a Shopify store owner to Optimistic Agency and earn 10% of what they pay for their first project. Get your personal referral link in a minute.">
+<meta property="og:title" content="Refer a Store, Earn 10% | Optimistic Agency">
+<meta property="og:description" content="Refer a Shopify store owner and earn 10% of their first project. Get your personal link in a minute.">
+<meta property="og:image" content="assets/og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1;color:#15171A;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+a{color:#14532D}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:inherit;font-weight:700;font-size:17px;padding:16px 28px;border-radius:10px;background:#14532D;color:#FFFFFF}
+.btn.light{background:#FFFFFF;color:#15171A}
+.btn.ghost{background:transparent;color:#15171A;border:1.5px solid #15171A;padding:14.5px 26px}
+.card{background:#FFFFFF;border:1px solid #D9D6CC;border-radius:16px;padding:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.muted{color:#3A3F45}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#14532D}
+.step{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:#14532D}
+#link-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#ref-link{flex:1 1 320px;min-width:0;font:inherit;font-size:17px;padding:16px;border:1.5px solid #C9C5BA;border-radius:10px;background:#FFFFFF;color:#15171A}
+.share{display:flex;flex-wrap:wrap;gap:10px}
+.share a{font-weight:600;font-size:15px;text-decoration:none;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,.14);color:#FFFFFF}
+details{border-bottom:1px solid #D9D6CC;padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:6px 0}
+details p{margin:10px 0 0;line-height:1.6;color:#3A3F45}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-top:20px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+<a href="index.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#15171A;text-decoration:none">Optimistic Agency</a>
+<a href="index.html" style="text-decoration:none;color:#3A3F45;font-size:15px">Back to main site</a>
+</header>
+
+<!-- Shown after someone joins: their personal link -->
+<section id="joined" hidden style="background:#14532D;color:#FFFFFF">
+<div class="wrap" style="padding:64px 24px;display:flex;flex-direction:column;gap:20px">
+<div style="font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F0B429">You're in</div>
+<h1 style="font-size:clamp(34px,5vw,56px);line-height:1.05">Here's your referral link</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#DCEFE3;max-width:680px">Share it with any Shopify store owner. When they request an audit through it and become a client, you earn 10% of their first project.</p>
+<div id="link-box">
+<input id="ref-link" type="text" readonly aria-label="Your referral link">
+<button id="copy-btn" class="btn light" type="button">Copy link</button>
+</div>
+<p style="margin:0;font-size:15px;color:#DCEFE3">Your code: <strong id="ref-code" style="color:#FFFFFF"></strong>. Save it somewhere. If a friend forgets the link, they can mention this code in their audit request.</p>
+<div class="share">
+<a id="share-wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a id="share-email">Share by email</a>
+<a id="share-x" target="_blank" rel="noopener">Share on X</a>
+<a id="share-li" target="_blank" rel="noopener">Share on LinkedIn</a>
+</div>
+</div>
+</section>
+
+<!-- Program pitch -->
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:22px">
+<div class="eyebrow">Referral program</div>
+<h1 id="main-title" style="font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:900px">Know a Shopify store that's leaking sales? Earn 10% for sending them our way.</h1>
+<p class="muted" style="margin:0;font-size:20px;line-height:1.55;max-width:720px">Refer a store owner. If they hire us, you get 10% of what they pay for their first project. A Rebuild referral pays you about $350, and you don't have to sell anything.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:6px">
+<button id="join-btn" class="btn" type="button">Get my referral link</button>
+<a href="#terms" class="btn ghost">Read the terms</a>
+</div>
+<p id="have-link" hidden class="muted" style="margin:0;font-size:15px">You already have a link on this device. <a href="#" id="show-link">Show my link</a></p>
+</section>
+
+<section class="wrap" style="padding-bottom:64px">
+<div class="grid">
+<div class="card"><div class="step">01</div><h3 style="font-size:22px;margin:6px 0 8px">Get your link</h3><p class="muted" style="margin:0;line-height:1.55">Fill in a 1-minute form with your name and where to pay you. Your personal link shows up right away.</p></div>
+<div class="card"><div class="step">02</div><h3 style="font-size:22px;margin:6px 0 8px">Share it</h3><p class="muted" style="margin:0;line-height:1.55">Send it to store owners you know, post it, or drop it in a group. They get a free video audit of their store.</p></div>
+<div class="card"><div class="step">03</div><h3 style="font-size:22px;margin:6px 0 8px">Get paid</h3><p class="muted" style="margin:0;line-height:1.55">When they pay for a package, we send you 10% by Wise or PayPal within 7 days.</p></div>
+</div>
+</section>
+
+<section style="background:#ECEAE3">
+<div class="wrap" style="padding:64px 24px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-size:clamp(28px,4vw,44px);line-height:1.1">What you can earn</h2>
+<div class="grid">
+<div class="card"><h3 style="font-size:20px">They buy Fix</h3><p style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0 0">$49.70</p><p class="muted" style="margin:4px 0 0">10% of $497</p></div>
+<div class="card"><h3 style="font-size:20px">They buy Convert</h3><p style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0 0">$149.70</p><p class="muted" style="margin:4px 0 0">10% of $1,497</p></div>
+<div class="card"><h3 style="font-size:20px">They buy Rebuild</h3><p style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0 0">$349.70</p><p class="muted" style="margin:4px 0 0">10% of $3,497</p></div>
+<div class="card"><h3 style="font-size:20px">They start Grow</h3><p style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0 0">$157.50</p><p class="muted" style="margin:4px 0 0">10% of their first 3 months</p></div>
+</div>
+<p class="muted" style="margin:0">No limit on how many stores you refer.</p>
+</div>
+</section>
+
+<section id="terms" class="wrap" style="padding-top:64px;padding-bottom:72px;max-width:860px">
+<h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">Referral terms</h2>
+<details open><summary>How much do I earn?</summary><p>10% of what your referral pays us for their first project (Fix, Convert or Rebuild). If they start the monthly Grow plan, you get 10% of their first 3 months.</p></details>
+<details><summary>When and how do I get paid?</summary><p>By Wise or PayPal, within 7 days after their payment reaches us. If they pay in milestones, you get 10% of each milestone as it's paid.</p></details>
+<details><summary>How do you know the client came from me?</summary><p>Your link saves your code on their device for 60 days. If they request an audit in that time, your code comes through with their request. They can also mention your code in the audit form.</p></details>
+<details><summary>Who can I refer?</summary><p>Any Shopify store owner who isn't already our client or talking to us. You can't refer yourself or a store you own or work for.</p></details>
+<details><summary>Anything I can't do?</summary><p>No spam, no fake reviews, and no paid ads using the Optimistic Agency name. Commissions from refunded payments are cancelled.</p></details>
+<details><summary>Can the program change?</summary><p>We may update these terms. Commissions you've already earned will always be paid. Questions? Email <a href="mailto:shopifysalesnerd@gmail.com">shopifysalesnerd@gmail.com</a>.</p></details>
+</section>
+
+<section style="background:#14532D;color:#FFFFFF">
+<div class="wrap" style="padding:72px 24px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center">
+<h2 style="font-size:clamp(30px,4.5vw,48px);line-height:1.08">Ready to start earning?</h2>
+<p style="margin:0;font-size:18px;color:#DCEFE3">Get your link in a minute. It's free to join.</p>
+<button id="join-btn-2" class="btn light" type="button">Get my referral link</button>
+</div>
+</section>
+
+<footer class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#5A5F66">
+<div>© 2026 Optimistic Agency · Shopify Partner</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px"><a href="privacy.html" style="color:#5A5F66">Privacy</a><a href="terms.html" style="color:#5A5F66">Terms</a><a href="mailto:shopifysalesnerd@gmail.com" style="color:#5A5F66">shopifysalesnerd@gmail.com</a></div>
+</footer>
+
+<script>
+(function () {
+  var SITE = 'https://optimisticagency.github.io/';
+  var JOIN_FORM = 'https://tally.so/r/J16GkJ';
+  var VALID = /^OA-[A-Z0-9]{6}$/;
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  function newCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+    var buf = new Uint32Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(buf);
+    for (var i = 0; i < 6; i++) out += chars[buf[i] % chars.length];
+    return 'OA-' + out;
+  }
+
+  function join() {
+    var code = load('oa_my_code');
+    if (!code || !VALID.test(code)) { code = newCode(); store('oa_pending_code', code); }
+    window.location.href = JOIN_FORM + '?code=' + encodeURIComponent(code);
+  }
+  document.getElementById('join-btn').addEventListener('click', join);
+  document.getElementById('join-btn-2').addEventListener('click', join);
+
+  function showLink(code) {
+    var link = SITE + '?ref=' + code;
+    var msg = 'If your Shopify store gets traffic but not enough sales, get a free video audit from Optimistic Agency: ' + link;
+    document.getElementById('ref-link').value = link;
+    document.getElementById('ref-code').textContent = code;
+    document.getElementById('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+    document.getElementById('share-email').href = 'mailto:?subject=' + encodeURIComponent('Free audit for your Shopify store') + '&body=' + encodeURIComponent(msg);
+    document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg);
+    document.getElementById('share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link);
+    document.getElementById('joined').hidden = false;
+    document.getElementById('have-link').hidden = true;
+    document.getElementById('join-btn').textContent = 'Get a new link';
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    var input = document.getElementById('ref-link'), btn = this;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy link'; }, 2000); }
+    if (navigator.clipboard) { navigator.clipboard.writeText(input.value).then(done, function () { input.select(); }); }
+    else { input.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var code = (params.get('code') || '').toUpperCase();
+  if (params.get('joined') === '1' && VALID.test(code)) {
+    store('oa_my_code', code);
+    showLink(code);
+    if (window.history && history.replaceState) history.replaceState(null, '', 'refer.html');
+  } else {
+    var mine = load('oa_my_code');
+    if (mine && VALID.test(mine)) {
+      document.getElementById('have-link').hidden = false;
+      document.getElementById('show-link').addEventListener('click', function (e) { e.preventDefault(); showLink(mine); });
+    }
+  }
+})();
+</script>
+</body>
+</html>

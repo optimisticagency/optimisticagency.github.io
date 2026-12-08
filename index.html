@@ -31,6 +31,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <a href="#why" style="text-decoration: none; color: #3A3F45">Why us</a>
 <a href="#guarantee" style="text-decoration: none; color: #3A3F45">Guarantee</a>
 <a href="#faq" style="text-decoration: none; color: #3A3F45">FAQ</a>
+<a href="refer.html" style="text-decoration: none; color: #3A3F45">Refer &amp; earn 10%</a>
 <a href="https://tally.so/r/Arddpl" style="text-decoration: none; color: #FFFFFF; background: #14532D; padding: 12px 20px; border-radius: 8px; font-weight: 600">Get a free store audit</a>
 </nav>
 </header>
@@ -340,7 +341,7 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 
 <footer style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #5A5F66">
 <div>© 2026 Optimistic Agency · Shopify Partner</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="privacy.html" style="color: #5A5F66">Privacy</a><a href="terms.html" style="color: #5A5F66">Terms</a><a href="mailto:shopifysalesnerd@gmail.com" style="color: #5A5F66">shopifysalesnerd@gmail.com</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="refer.html" style="color: #5A5F66">Refer &amp; earn 10%</a><a href="privacy.html" style="color: #5A5F66">Privacy</a><a href="terms.html" style="color: #5A5F66">Terms</a><a href="mailto:shopifysalesnerd@gmail.com" style="color: #5A5F66">shopifysalesnerd@gmail.com</a></div>
 </footer>
 
 </div>
@@ -357,13 +358,63 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
   }
   [v, c, a].forEach(function (el) { el.addEventListener('input', update); });
   update();
-  // Carry UTM parameters from the ad click into every audit form link.
-  var q = window.location.search;
+  // Carry ad tags and referral codes into every audit form link.
+  var params = new URLSearchParams(window.location.search);
+  var REF_OK = /^OA-[A-Z0-9]{6}$/, DAY = 86400000;
+  var ref = (params.get('ref') || '').toUpperCase();
+  try {
+    if (REF_OK.test(ref)) {
+      localStorage.setItem('oa_ref', JSON.stringify({ code: ref, at: Date.now() }));
+    } else {
+      var saved = JSON.parse(localStorage.getItem('oa_ref') || 'null');
+      ref = (saved && REF_OK.test(saved.code) && Date.now() - saved.at < 60 * DAY) ? saved.code : '';
+    }
+  } catch (e) { if (!REF_OK.test(ref)) ref = ''; }
+  var pass = new URLSearchParams();
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) pass.set(k, params.get(k)); });
+  if (ref) pass.set('ref', ref);
+  var q = pass.toString();
   if (q) {
     document.querySelectorAll('a[href^="https://tally.so/r/"]').forEach(function (link) {
-      link.href = link.href.split('?')[0] + q;
+      link.href = link.href.split('?')[0] + '?' + q;
     });
   }
+})();
+</script>
+<div id="oa-toast" role="status" aria-live="polite" hidden style="position: fixed; left: 16px; bottom: 16px; z-index: 50; max-width: min(360px, calc(100vw - 32px)); background: #FFFFFF; border: 1px solid #D9D6CC; border-radius: 14px; box-shadow: 0 12px 32px rgba(21, 23, 26, 0.16); padding: 14px 40px 14px 16px; display: flex; gap: 12px; align-items: center; font-family: Inter, system-ui, sans-serif; transition: opacity .3s, transform .3s; opacity: 0; transform: translateY(12px)">
+<div aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #ECF3EE; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg></div>
+<a href="#results" style="text-decoration: none; color: #15171A; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span id="oa-toast-tag" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #14532D"></span>
+<strong id="oa-toast-title" style="font-size: 15px"></strong>
+<span id="oa-toast-text" style="font-size: 14px; color: #3A3F45"></span>
+</a>
+<button id="oa-toast-close" type="button" aria-label="Close" style="position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; background: transparent; cursor: pointer; font-size: 20px; color: #5A5F66">×</button>
+</div>
+<script>
+(function () {
+  try { if (sessionStorage.getItem('oa_toast_off')) return; } catch (e) {}
+  var box = document.getElementById('oa-toast'), items = [], i = 0, timer;
+  function show() {
+    var it = items[i % items.length]; i++;
+    document.getElementById('oa-toast-tag').textContent = it.tag || '';
+    document.getElementById('oa-toast-title').textContent = it.title || '';
+    document.getElementById('oa-toast-text').textContent = it.text || '';
+    box.hidden = false;
+    requestAnimationFrame(function () { box.style.opacity = '1'; box.style.transform = 'none'; });
+    timer = setTimeout(hide, 6000);
+  }
+  function hide() {
+    box.style.opacity = '0'; box.style.transform = 'translateY(12px)';
+    timer = setTimeout(function () { box.hidden = true; timer = setTimeout(show, 14000); }, 300);
+  }
+  document.getElementById('oa-toast-close').addEventListener('click', function () {
+    clearTimeout(timer); box.hidden = true;
+    try { sessionStorage.setItem('oa_toast_off', '1'); } catch (e) {}
+  });
+  fetch('activity.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (list) {
+    items = (list || []).filter(function (x) { return x && x.title; });
+    if (items.length) timer = setTimeout(show, 8000);
+  }).catch(function () {});
 })();
 </script>
 </body>
