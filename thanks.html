@@ -6,7 +6,22 @@
 <meta name="robots" content="noindex">
 <title>Your audit is on the way | Optimistic Agency</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<!-- OpenAI ads pixel: paste the base snippet here, then fire the lead event -->
+<!-- OpenAI (ChatGPT Ads) pixel -->
+<script>
+  (function (w, d, s, u) {
+    if (w.oaiq) return;
+    var q = function () { q.q.push(arguments); };
+    q.q = [];
+    w.oaiq = q;
+    var js = d.createElement(s);
+    js.async = true;
+    js.src = u;
+    var f = d.getElementsByTagName(s)[0];
+    f.parentNode.insertBefore(js, f);
+  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  oaiq("init", { pixelId: "T2qYx8QR6ndxbTGRUXmnuw" });
+</script>
+<script>oaiq("measure", "lead_created", { type: "customer_action" });</script>
 <style>
 body{margin:0;background:#14532D;color:#FFFFFF;font:18px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
 main{max-width:620px;padding:48px 24px}
